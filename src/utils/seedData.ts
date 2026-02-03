@@ -1,0 +1,156 @@
+import { type Bookmark } from '@/types';
+import { getFaviconUrl } from './getFavicon';
+
+export function generateSeedData(): Bookmark[] {
+    const now = Date.now();
+
+    return [
+        // Active Projects
+        {
+            id: crypto.randomUUID(),
+            title: 'Website Redesign Project',
+            url: 'https://figma.com/design',
+            faviconUrl: getFaviconUrl('https://figma.com'),
+            category: 'Project',
+            tags: ['Design', 'Active'],
+            status: 'Active',
+            createdAt: now - 86400000 * 5,
+        },
+        {
+            id: crypto.randomUUID(),
+            title: 'Mobile App Development',
+            url: 'https://github.com/mobile-app',
+            faviconUrl: getFaviconUrl('https://github.com'),
+            category: 'Project',
+            tags: ['Dev', 'Active'],
+            status: 'Active',
+            createdAt: now - 86400000 * 3,
+        },
+        {
+            id: crypto.randomUUID(),
+            title: 'Marketing Campaign Q4',
+            url: 'https://notion.so/marketing',
+            faviconUrl: getFaviconUrl('https://notion.so'),
+            category: 'Project',
+            tags: ['Marketing', 'Active'],
+            status: 'Active',
+            createdAt: now - 86400000 * 2,
+        },
+
+        // Daily Tools
+        {
+            id: crypto.randomUUID(),
+            title: 'Gmail',
+            url: 'https://mail.google.com',
+            faviconUrl: getFaviconUrl('https://mail.google.com'),
+            category: 'Area',
+            tags: ['Daily', 'Tool'],
+            status: 'Active',
+            createdAt: now - 86400000 * 30,
+        },
+        {
+            id: crypto.randomUUID(),
+            title: 'Slack Workspace',
+            url: 'https://slack.com',
+            faviconUrl: getFaviconUrl('https://slack.com'),
+            category: 'Area',
+            tags: ['Daily', 'Tool'],
+            status: 'Active',
+            createdAt: now - 86400000 * 25,
+        },
+        {
+            id: crypto.randomUUID(),
+            title: 'Trello Boards',
+            url: 'https://trello.com',
+            faviconUrl: getFaviconUrl('https://trello.com'),
+            category: 'Area',
+            tags: ['Daily', 'Tool'],
+            status: 'Active',
+            createdAt: now - 86400000 * 28,
+        },
+        {
+            id: crypto.randomUUID(),
+            title: 'Google Calendar',
+            url: 'https://calendar.google.com',
+            faviconUrl: getFaviconUrl('https://calendar.google.com'),
+            category: 'Area',
+            tags: ['Daily', 'Tool'],
+            status: 'Active',
+            createdAt: now - 86400000 * 27,
+        },
+        {
+            id: crypto.randomUUID(),
+            title: 'GitHub Repositories',
+            url: 'https://github.com',
+            faviconUrl: getFaviconUrl('https://github.com'),
+            category: 'Area',
+            tags: ['Daily', 'Tool', 'Dev'],
+            status: 'Active',
+            createdAt: now - 86400000 * 26,
+        },
+        {
+            id: crypto.randomUUID(),
+            title: 'Linear Issues',
+            url: 'https://linear.app',
+            faviconUrl: getFaviconUrl('https://linear.app'),
+            category: 'Area',
+            tags: ['Daily', 'Tool'],
+            status: 'Active',
+            createdAt: now - 86400000 * 24,
+        },
+
+        // Read Later
+        {
+            id: crypto.randomUUID(),
+            title: 'The Future of AI in Design',
+            url: 'https://uxdesign.cc/future-ai-design',
+            faviconUrl: getFaviconUrl('https://uxdesign.cc'),
+            category: 'Resource',
+            tags: ['Design', 'AI', 'Reading'],
+            status: 'To Read',
+            createdAt: now - 86400000 * 2,
+        },
+        {
+            id: crypto.randomUUID(),
+            title: 'Advanced React Patterns 2024',
+            url: 'https://frontendmasters.com/react-patterns',
+            faviconUrl: getFaviconUrl('https://frontendmasters.com'),
+            category: 'Resource',
+            tags: ['Dev', 'React', 'Reading'],
+            status: 'To Read',
+            createdAt: now - 86400000 * 1,
+        },
+        {
+            id: crypto.randomUUID(),
+            title: 'Sustainable Architecture Trends',
+            url: 'https://archdaily.com/sustainability',
+            faviconUrl: getFaviconUrl('https://archdaily.com'),
+            category: 'Resource',
+            tags: ['Architecture', 'Reading'],
+            status: 'To Read',
+            createdAt: now - 86400000 * 3,
+        },
+
+        // Additional Resources
+        {
+            id: crypto.randomUUID(),
+            title: 'Framer Motion Documentation',
+            url: 'https://framer.com/motion',
+            faviconUrl: getFaviconUrl('https://framer.com'),
+            category: 'Resource',
+            tags: ['Dev', 'Animation', 'Docs'],
+            status: 'Done',
+            createdAt: now - 86400000 * 10,
+        },
+        {
+            id: crypto.randomUUID(),
+            title: 'Tailwind CSS Components',
+            url: 'https://tailwindcss.com/docs',
+            faviconUrl: getFaviconUrl('https://tailwindcss.com'),
+            category: 'Resource',
+            tags: ['Dev', 'CSS', 'Docs'],
+            status: 'Active',
+            createdAt: now - 86400000 * 8,
+        },
+    ];
+}

@@ -1,0 +1,52 @@
+﻿[36mvite v7.3.1 [32mbuilding client environment for production...[36m[39m
+transforming...
+[32mΓ£ô[39m 4 modules transformed.
+node.exe : [31mΓ£ù[39m Build failed in 572ms
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" 
+"C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: 
+([31mΓ£ù    [39m Build failed in 572ms:String) 
+[], RemoteExcep    tion
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[31merror during build:
+[31m[vite:css] [postcss] E:/Sharad_E/AntiGravityP
+roject/Bookmark/src/index.css:59:3: The 
+`text-foreground` class does not exist. If 
+`text-foreground` is a custom class, make sure it 
+is defined within a `@layer` directive.[31m
+file: [36mE:/Sharad_E/AntiGravityProject/Bookmark
+/src/index.css:59:2[31m
+    at Input.error (E:\Sharad_E\AntiGravityProject
+\Bookmark\node_modules\postcss\lib\input.js:135:16
+)
+    at AtRule.error (E:\Sharad_E\AntiGravityProjec
+t\Bookmark\node_modules\postcss\lib\node.js:146:32
+)
+    at processApply (E:\Sharad_E\AntiGravityProjec
+t\Bookmark\node_modules\tailwindcss\lib\lib\expand
+ApplyAtRules.js:380:29)
+    at E:\Sharad_E\AntiGravityProject\Bookmark\nod
+e_modules\tailwindcss\lib\lib\expandApplyAtRules.j
+s:551:9
+    at E:\Sharad_E\AntiGravityProject\Bookmark\nod
+e_modules\tailwindcss\lib\processTailwindFeatures.
+js:55:50
+    at async plugins (E:\Sharad_E\AntiGravityProje
+ct\Bookmark\node_modules\tailwindcss\lib\plugin.js
+:38:17)
+    at async LazyResult.runAsync (E:\Sharad_E\Anti
+GravityProject\Bookmark\node_modules\postcss\lib\l
+azy-result.js:293:11)
+    at async runPostCSS (file:///E:/Sharad_E/AntiG
+ravityProject/Bookmark/node_modules/vite/dist/node
+/chunks/config.js:30145:19)
+    at async compilePostCSS (file:///E:/Sharad_E/A
+ntiGravityProject/Bookmark/node_modules/vite/dist/
+node/chunks/config.js:30129:6)
+    at async compileCSS (file:///E:/Sharad_E/AntiG
+ravityProject/Bookmark/node_modules/vite/dist/node
+/chunks/config.js:30059:26)[39m
