@@ -1,9 +1,12 @@
 import { useBookmarks } from '@/context/BookmarkContext';
 import { Card } from '@/components/ui/Card';
 import { Moon, Sun, Monitor, Download, Upload, Shield, Trash2, Smartphone } from 'lucide-react';
+import { ImportBackupModal } from '@/components/modals/ImportBackupModal';
+import { useState } from 'react';
 
 export function Settings() {
     const { theme, setTheme, bookmarks, collections } = useBookmarks();
+    const [isImportModalOpen, setIsImportModalOpen] = useState(false);
 
     const stats = [
         { label: 'Total Links', value: bookmarks.length },
@@ -45,8 +48,8 @@ export function Settings() {
                                 key={t.id}
                                 onClick={() => setTheme(t.id as any)}
                                 className={`flex flex-col items-center gap-3 p-4 rounded-2xl border-2 transition-all ${theme === t.id
-                                        ? 'border-indigo-600 bg-indigo-50 dark:bg-indigo-900/20 text-indigo-600 dark:text-indigo-400'
-                                        : 'border-gray-100 dark:border-gray-800 hover:border-indigo-200 dark:hover:border-indigo-900'
+                                    ? 'border-indigo-600 bg-indigo-50 dark:bg-indigo-900/20 text-indigo-600 dark:text-indigo-400'
+                                    : 'border-gray-100 dark:border-gray-800 hover:border-indigo-200 dark:hover:border-indigo-900'
                                     }`}
                             >
                                 <t.icon size={24} />
@@ -86,13 +89,21 @@ export function Settings() {
                                 <Download size={18} className="text-gray-400 group-hover:text-indigo-500" />
                                 <span className="text-sm font-bold">Export JSON</span>
                             </button>
-                            <button className="flex items-center justify-center gap-2 p-4 border border-gray-100 dark:border-gray-800 rounded-2xl hover:bg-gray-50 dark:hover:bg-gray-800 transition-all group">
+                            <button
+                                onClick={() => setIsImportModalOpen(true)}
+                                className="flex items-center justify-center gap-2 p-4 border border-gray-100 dark:border-gray-800 rounded-2xl hover:bg-gray-50 dark:hover:bg-gray-800 transition-all group"
+                            >
                                 <Upload size={18} className="text-gray-400 group-hover:text-indigo-500" />
                                 <span className="text-sm font-bold">Import Backup</span>
                             </button>
                         </div>
                     </div>
                 </Card>
+
+                <ImportBackupModal
+                    isOpen={isImportModalOpen}
+                    onClose={() => setIsImportModalOpen(false)}
+                />
 
                 {/* Account & Security */}
                 <div className="grid grid-cols-2 gap-6">

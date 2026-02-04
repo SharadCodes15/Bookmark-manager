@@ -12,7 +12,7 @@ export function Card({ className, children, animate = false, ...props }: CardPro
     return (
         <Component
             className={cn(
-                "bg-white/60 backdrop-blur-xl border border-white/40 rounded-2xl shadow-sm transition-all hover:shadow-md",
+                "bg-white/60 dark:bg-gray-900/60 backdrop-blur-xl border border-white/40 dark:border-gray-800 rounded-2xl shadow-sm transition-all hover:shadow-md",
                 className
             )}
             {...props as any}

@@ -55,6 +55,7 @@ interface BookmarkContextType {
     getFilteredBookmarks: () => Bookmark[];
     addTagToBookmark: (id: string, tag: string) => void;
     removeTagFromBookmark: (id: string, tag: string) => void;
+    importData: (data: { bookmarks: any[], collections?: any[] }) => void;
 }
 
 const BookmarkContext = createContext<BookmarkContextType | undefined>(undefined);
@@ -258,6 +259,37 @@ export function BookmarkProvider({ children }: { children: ReactNode }) {
         getFilteredBookmarks,
         addTagToBookmark,
         removeTagFromBookmark,
+        importData: (data: { bookmarks: any[], collections?: any[] }) => {
+            const importFolderId = crypto.randomUUID();
+            const importFolderName = `Imported (${new Date().toLocaleDateString()} ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })})`;
+
+            const newCollection: Collection = {
+                id: importFolderId,
+                name: importFolderName,
+                color: '#6366f1',
+                createdAt: Date.now(),
+            };
+
+            const newBookmarks: Bookmark[] = data.bookmarks.map(b => ({
+                id: crypto.randomUUID(),
+                title: b.title || 'Untitled Bookmark',
+                url: b.url || '',
+                faviconUrl: b.faviconUrl || getFaviconUrl(b.url || ''),
+                category: ['Project', 'Area', 'Resource', 'Archive'].includes(b.category) ? b.category : 'Resource',
+                status: ['Active', 'To Read', 'Done', 'Idle'].includes(b.status) ? b.status : 'Active',
+                collectionId: importFolderId,
+                tags: Array.isArray(b.tags) ? b.tags : [],
+                createdAt: typeof b.createdAt === 'number' ? b.createdAt : Date.now(),
+            }));
+
+            // Filter out invalid bookmarks (missing URL)
+            const validBookmarks = newBookmarks.filter(b => b.url);
+
+            if (validBookmarks.length > 0) {
+                setCollections(prev => [...prev, newCollection]);
+                setBookmarks(prev => [...validBookmarks, ...prev]);
+            }
+        }
     };
 
     return <BookmarkContext.Provider value={value}>{children}</BookmarkContext.Provider>;
